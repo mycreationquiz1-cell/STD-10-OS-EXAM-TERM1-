@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<title>STD X - First Language Part II (Arabic) - SA Term I</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111213;
+    --ink2:#2b2c2e;
+    --paper:#F3F1EC;
+    --card:#FFFFFF;
+    --rule:#C9C6BC;
+    --text:#232323;
+    --blank-line:#8B8474;
+    --answer-bg:#FAF9F5;
+    --gold:#9A6B22;
+  }
+
+  *{box-sizing:border-box;}
+
+  /* ---- Overflow containment fix ---- */
+  html, body{ max-width:100%; overflow-x:hidden; }
+  .sheet{ overflow-x:hidden; word-wrap:break-word; overflow-wrap:break-word; }
+  img{ max-width:100%; height:auto; }
+  input[type="text"]{ max-width:100%; box-sizing:border-box; min-width:0; }
+  .sheet *{ min-width:0; }
+  table{ max-width:100%; }
+  table td, table th{ word-wrap:break-word; overflow-wrap:break-word; }
+
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#EAE7DD 0%, #DFDBCE 100%);
+    font-family:'Inter', sans-serif;
+    color:var(--text);
+    padding:24px 10px 60px;
+  }
+
+  .toolbar{
+    max-width:900px; margin:0 auto 16px; display:flex; justify-content:space-between;
+    align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .toolbar .brand{
+    font-family:'Inter',sans-serif; font-weight:700; letter-spacing:.03em;
+    color:var(--ink); font-size:13px; text-transform:uppercase;
+  }
+  .toolbar .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .btn{
+    border:1px solid var(--ink); background:var(--ink); color:#fff; padding:9px 16px;
+    border-radius:6px; font-family:'Inter',sans-serif; font-weight:600; font-size:13px;
+    cursor:pointer; transition:transform .12s ease, background .12s ease;
+  }
+  .btn:hover{ background:#000; transform:translateY(-1px); }
+  .btn.secondary{ background:transparent; color:var(--ink); }
+  .btn.secondary:hover{ background:#e7e4da; }
+  .btn.whatsapp{ background:#1F7A5C; border-color:#1F7A5C; }
+  .btn.whatsapp:hover{ background:#175F47; }
+  .btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+  .wa-panel{
+    max-width:900px; margin:0 auto 16px; background:#EAF6F0; border:1px solid #B9DDCB;
+    border-radius:8px; padding:12px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .wa-panel label{ font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
+  .wa-panel input{
+    flex:1; min-width:180px; border:1px solid #B9DDCB; border-radius:6px; padding:7px 10px;
+    font-size:13px; font-family:'Inter',sans-serif;
+  }
+  .wa-panel .wa-note{
+    flex-basis:100%; font-size:11px; color:#3A5C4E; font-family:'Noto Sans Malayalam', sans-serif; line-height:1.6;
+  }
+
+  .sheet{
+    max-width:900px; margin:0 auto; background:var(--card); border-radius:10px;
+    box-shadow:0 18px 40px -18px rgba(17,18,19,.35), 0 2px 8px rgba(0,0,0,.05);
+    padding:0 0 40px; position:relative;
+  }
+
+  /* ---- Header bars ---- */
+  .bar1{
+    background:var(--ink); color:#fff; display:flex; align-items:center;
+    padding:10px 14px; border-radius:10px 10px 0 0; gap:10px; flex-wrap:wrap;
+  }
+  .bar1 .a-badge{
+    flex:none; width:30px; height:30px; border:2px solid #fff; border-radius:6px;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px;
+  }
+  .bar1 .title-en{
+    flex:1; text-align:center; font-family:'Inter',sans-serif; font-weight:700;
+    font-size:clamp(14px,3.6vw,20px); letter-spacing:.02em; min-width:150px;
+  }
+  .bar1 .code-badge{
+    flex:none; background:#fff; color:var(--ink); font-weight:800; font-size:15px;
+    padding:4px 12px; border-radius:6px;
+  }
+
+  .title-sub{
+    text-align:center; padding:10px 14px 4px;
+  }
+  .title-sub .ar1{ font-family:'Amiri',serif; font-size:clamp(15px,3.4vw,18px); color:var(--ink2); margin-bottom:2px; }
+  .title-sub .en1{ font-family:'Inter',sans-serif; font-weight:600; font-size:clamp(13px,3vw,15px); color:var(--ink2); }
+  .title-sub .en2{ font-family:'Inter',sans-serif; font-weight:500; font-size:12px; color:#555; font-style:italic; }
+
+  .bar2{
+    background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:space-between;
+    padding:9px 16px; margin:8px 0; gap:10px; flex-wrap:wrap;
+  }
+  .bar2 .score-txt, .bar2 .time-txt{ font-family:'Inter',sans-serif; font-weight:700; font-size:13.5px; }
+  .bar2 .std-pill{
+    background:#fff; color:var(--ink); font-weight:800; font-size:14px; padding:5px 22px;
+    border-radius:20px; letter-spacing:.05em;
+  }
+
+  .content-pad{ padding:0 20px; }
+
+  .instructions{
+    background:var(--answer-bg); border-inline-start:4px solid var(--gold); padding:10px 14px;
+    margin-bottom:18px; border-radius:0 6px 6px 0;
+  }
+  .instructions ul{
+    font-family:'Noto Sans Malayalam', sans-serif; font-size:12.5px; line-height:1.85;
+    margin:0; padding-inline-start:18px; color:var(--text);
+  }
+  .instructions.small{ margin-bottom:10px; }
+  .instructions.small .head{
+    font-family:'Noto Sans Malayalam', sans-serif; font-size:12px; color:var(--ink2);
+  }
+
+  .studentbox{
+    background:#EFEDE5; border:1px solid var(--rule); border-radius:8px; padding:14px 16px;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:12px 18px; margin:14px 0 18px;
+  }
+  .studentbox .field{ display:flex; flex-direction:column; gap:4px; }
+  .studentbox label{
+    font-size:11px; font-weight:700; letter-spacing:.03em; color:var(--ink2);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .studentbox label .ar{ font-family:'Amiri',serif; font-size:13px; color:var(--gold); }
+  .studentbox input{
+    border:none; border-bottom:1.6px solid var(--ink); background:transparent; padding:4px 2px;
+    font-size:14px; font-family:'Inter',sans-serif; color:var(--text);
+  }
+  .studentbox input:focus{ outline:none; border-bottom-color:var(--gold); }
+  @media (max-width:520px){ .studentbox{ grid-template-columns:1fr; } }
+
+  /* section header row: score badge + malayalam instr + question number circle */
+  .qhead-row{
+    display:flex; align-items:stretch; gap:8px; margin:20px 0 14px; flex-wrap:wrap;
+  }
+  .score-badge{
+    flex:none; background:var(--ink); color:#fff; font-weight:700; font-size:13px;
+    padding:8px 12px; border-radius:6px; display:flex; align-items:center; white-space:nowrap;
+  }
+  .instr-badge{
+    flex:1; border:1.6px solid var(--ink); border-radius:6px; padding:6px 12px;
+    font-family:'Noto Sans Malayalam', sans-serif; font-size:11.5px; line-height:1.5;
+    display:flex; align-items:center; min-width:160px;
+  }
+  .qnum-circle{
+    flex:none; width:38px; height:38px; border:2px solid var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px;
+    font-family:'Inter',sans-serif; background:#fff;
+  }
+  .sec-title-line{
+    direction:rtl; font-family:'Amiri', serif; font-size:19px; font-weight:700; color:var(--ink);
+    text-align:center; margin-bottom:14px;
+  }
+
+  /* sub-question crescent badge */
+  .subq-row{ display:flex; align-items:flex-start; gap:10px; margin:16px 0 10px; }
+  .crescent{
+    flex:none; width:28px; height:28px; border-radius:50%; background:var(--ink);
+    position:relative; margin-top:2px;
+  }
+  .crescent::after{
+    content:""; position:absolute; top:2px; left:9px; width:22px; height:22px;
+    border-radius:50%; background:var(--card);
+  }
+  .subq-body{ flex:1; min-width:0; }
+  .subq-label{
+    float:inline-end; background:var(--ink); color:#fff; font-weight:700; font-size:13px;
+    width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    margin-inline-start:8px;
+  }
+
+  .arabic-block{
+    direction:rtl; font-family:'Amiri','Noto Naskh Arabic', serif; font-size:18px; line-height:2.3;
+    color:var(--text); text-align:justify; margin-bottom:14px; padding:12px 16px;
+    background:var(--answer-bg); border:1px solid var(--rule); border-radius:8px;
+  }
+
+  .qa-line{ direction:rtl; font-family:'Amiri', serif; font-size:17.5px; color:var(--text); margin-bottom:12px; }
+  .inline-blank{
+    display:inline-block; min-width:120px; border:none; border-bottom:1.6px dotted var(--blank-line);
+    background:transparent; font-family:'Amiri', serif; font-size:17px; text-align:center;
+    color:var(--ink2); padding:2px 6px; margin:0 3px;
+  }
+  .inline-blank:focus{ outline:none; border-bottom-color:var(--gold); }
+  .qa-answer{
+    display:block; width:100%; margin-top:6px; border:none; border-bottom:1.6px dotted var(--blank-line);
+    background:transparent; font-family:'Amiri', serif; font-size:16px; padding:6px 4px; direction:rtl;
+  }
+  .qa-answer:focus{ outline:none; border-bottom-color:var(--gold); }
+
+  .options-box{
+    direction:rtl; border:1.8px solid var(--ink); border-radius:16px; padding:10px 18px;
+    text-align:center; font-family:'Amiri', serif; font-size:17px; background:var(--answer-bg);
+    display:inline-block; margin:8px auto 14px; width:100%;
+  }
+
+  .match-cols{
+    direction:rtl; display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; margin-bottom:14px;
+  }
+  .match-cols .box{
+    border:1.8px solid var(--ink); border-radius:12px; padding:8px 14px;
+    font-family:'Amiri', serif; font-size:15.5px; text-align:center; background:var(--answer-bg);
+  }
+  @media (max-width:520px){ .match-cols{ grid-template-columns:1fr; } }
+
+  .choice-tag{
+    direction:rtl; text-align:center; font-family:'Amiri', serif; font-size:16px;
+    color:var(--gold); margin:14px 0; font-weight:700;
+  }
+
+  /* word pyramid */
+  .pyramid-wrap{
+    display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:16px;
+  }
+  .pyramid{
+    position:relative; width:260px; height:180px;
+  }
+  .pyramid svg{ width:100%; height:100%; }
+  .pyramid .lines{
+    position:absolute; top:26px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:14px; width:220px;
+  }
+  .pyramid .lines .lrow{
+    direction:rtl; font-family:'Amiri', serif; font-size:14.5px; text-align:center;
+  }
+  .pyramid .lines .lrow.blank{
+    border-bottom:1.4px dotted var(--blank-line); width:90%; padding-bottom:2px;
+  }
+  .pyramid .lines .lrow input{
+    border:none; background:transparent; text-align:center; font-family:'Amiri', serif;
+    font-size:14.5px; width:100%; direction:rtl;
+  }
+
+  .fillbox{
+    direction:rtl; width:100%; border-collapse:collapse; margin-bottom:10px; font-family:'Amiri', serif;
+  }
+  .fillbox th, .fillbox td{ border:1.6px solid var(--ink); padding:8px 10px; font-size:15.5px; text-align:center; }
+  .fillbox th{ background:var(--ink); color:#fff; font-weight:700; }
+  .fillbox td input{
+    width:100%; border:none; background:transparent; font-family:'Amiri', serif; font-size:15px;
+    direction:rtl; text-align:center; padding:3px;
+  }
+  .fillbox td input:focus{ outline:none; }
+
+  .xmatch-row{
+    direction:rtl; display:flex; align-items:center; gap:10px; margin-bottom:8px;
+    font-family:'Amiri', serif; font-size:16px;
+  }
+  .xmatch-row .cb{ width:16px; height:16px; accent-color:var(--gold); flex:none; }
+  .xmatch-row .word{ min-width:70px; text-align:center; }
+  .xmatch-row input.ans{
+    flex:1; border:none; border-bottom:1.6px dotted var(--blank-line); background:transparent;
+    font-family:'Amiri', serif; font-size:15.5px; text-align:center; padding:4px;
+  }
+
+  .fold-box{
+    direction:rtl; border:2px solid var(--ink); border-radius:0 0 10px 10px; position:relative;
+    padding:16px 18px 14px; background:var(--answer-bg); margin-bottom:14px;
+  }
+  .fold-box::before{
+    content:""; position:absolute; top:-12px; left:16px; width:70px; height:12px;
+    background:var(--ink); border-radius:6px 6px 0 0;
+  }
+
+  .personal-cloud{
+    border:2.4px solid var(--ink); border-radius:50%/18%; padding:20px 26px;
+    background:var(--answer-bg); margin-bottom:16px;
+  }
+  .personal-cloud .head{
+    text-align:center; font-family:'Amiri', serif; font-weight:700; font-size:17px;
+    text-decoration:underline; margin-bottom:12px; color:var(--ink);
+  }
+  .personal-row{
+    direction:rtl; display:flex; align-items:center; gap:12px; margin-bottom:10px;
+    font-family:'Amiri', serif; font-size:15.5px;
+  }
+  .personal-row .plabel{ flex:none; min-width:150px; font-weight:700; text-align:right; }
+  .personal-row input{
+    flex:1; border:none; border-bottom:1.6px dotted var(--blank-line); background:transparent;
+    font-family:'Amiri', serif; font-size:15px; text-align:center; padding:4px;
+  }
+  .personal-row .given{
+    flex:1; text-align:center; font-weight:700; color:var(--ink2);
+  }
+
+  .dlg-line{ direction:rtl; display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .dlg-name{ font-family:'Amiri', serif; font-weight:700; font-size:16px; color:var(--ink2); min-width:90px; text-align:right; }
+  .dlg-input{
+    flex:1; border:none; border-bottom:1.6px dotted var(--blank-line); background:transparent;
+    font-family:'Amiri', serif; font-size:16px; padding:6px 4px; direction:rtl;
+  }
+  .dlg-input:focus{ outline:none; border-bottom-color:var(--gold); }
+
+  footer.page-end{
+    text-align:center; margin-top:26px; font-size:11px; color:var(--blank-line); letter-spacing:.08em;
+  }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .toolbar{ display:none; }
+    .wa-panel{ display:none; }
+    .sheet{ box-shadow:none; border-radius:0; max-width:100%; }
+    input, textarea{ color:#000 !important; }
+    section.qsection{ page-break-inside:avoid; }
+  }
+
+  @media (max-width:520px){
+    .bar1{ padding:8px 10px; }
+    .bar1 .code-badge{ font-size:13px; padding:3px 9px; }
+    .content-pad{ padding:0 12px; }
+    .qhead-row{ flex-direction:column; }
+    .score-badge, .instr-badge{ width:100%; }
+    .arabic-block{ font-size:16.5px; }
+    .qa-line{ font-size:16px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="brand">Editable Model Question Paper &middot; STD X &middot; Arabic (Oriental)</div>
+    <div class="actions">
+      <button class="btn secondary" onclick="clearAll()">എല്ലാം മായ്ക്കുക (Clear all)</button>
+      <button class="btn" onclick="window.print()">PDF ആയി ഡൗൺലോഡ് ചെയ്യുക / പ്രിന്റ്</button>
+      <button class="btn whatsapp" id="shareBtn" onclick="shareToTeacher()">📤 Share to Teacher (WhatsApp)</button>
+    </div>
+  </div>
+
+  <div class="wa-panel">
+    <label for="teacherWa">അധ്യാപകന്റെ WhatsApp നമ്പർ:</label>
+    <input type="text" id="teacherWa" placeholder="രാജ്യകോഡ് സഹിതം, ഉദാ: 919876543210">
+    <span class="wa-note">"Share to Teacher" അമർത്തുമ്പോൾ, പൂരിപ്പിച്ച ഉത്തരങ്ങൾ സഹിതമുള്ള PDF സ്വയമേവ ഉണ്ടാക്കി ഡിവൈസിലേക്ക് ഡൗൺലോഡ് ചെയ്യും, ശേഷം അധ്യാപകന്റെ WhatsApp ചാറ്റ് തുറക്കും. ബ്രൗസർ സുരക്ഷാ കാരണത്താൽ ഫയൽ ചാറ്റിലേക്ക് നേരിട്ട് അയക്കാൻ കഴിയാത്തതിനാൽ, ഡൗൺലോഡ് ആയ PDF 📎 (attach) ബട്ടൺ വഴി ഒരു തവണ ചേർത്താൽ മതി.</span>
+  </div>
+
+  <div class="sheet" id="sheet">
+
+    <div class="bar1">
+      <div class="a-badge">A</div>
+      <div class="title-en">SAMAGRA SHIKSHA - KERALA</div>
+      <div class="code-badge">1022</div>
+    </div>
+
+    <div class="title-sub">
+      <div class="ar1">تَقْيِيمُ الدَّوْرِ الْأَوَّلِ &nbsp; ٢٠٢٥ – ٢٠٢٦</div>
+      <div class="en1">Summative Assessment Term 1 &nbsp; 2025-2026</div>
+      <div class="en1" style="font-size:13px; margin-top:2px;">First Language Part -II (Arabic)</div>
+      <div class="en2">(For Oriental Schools Only)</div>
+    </div>
+
+    <div class="bar2">
+      <div class="score-txt">Score: 40</div>
+      <div class="std-pill">STD X</div>
+      <div class="time-txt">Time: 1.5 hrs</div>
+    </div>
+
+    <div class="content-pad">
+
+      <div class="instructions">
+        <div class="head" style="font-family:'Noto Sans Malayalam', sans-serif; font-weight:700; font-size:12.5px; margin-bottom:6px; text-decoration:underline;">പൊതു നിർദ്ദേശങ്ങൾ:</div>
+        <ul>
+          <li>ആദ്യത്തെ പതിനഞ്ച് മിനിറ്റ് ചോദ്യങ്ങൾ വായിച്ചു മനസ്സിലാക്കാനുള്ളതാണ്.</li>
+          <li>ചോദ്യങ്ങളും നിർദ്ദേശങ്ങളും ശ്രദ്ധാപൂർവ്വം വായിച്ച് ഉത്തരമെഴുതുക.</li>
+          <li>ഉത്തരമെഴുതുമ്പോൾ സ്കോർ, സമയം എന്നിവ പരിഗണിക്കണം.</li>
+        </ul>
+      </div>
+
+      <div class="studentbox">
+        <div class="field">
+          <label>Name / പേര് <span class="ar">الاسم</span></label>
+          <input type="text" id="stuName" placeholder="കുട്ടിയുടെ പേര്">
+        </div>
+        <div class="field">
+          <label>Class &amp; Div. / ക്ലാസ്സ് <span class="ar">الصف والفصل</span></label>
+          <input type="text" id="stuClassDiv" placeholder="X A / B / C ...">
+        </div>
+        <div class="field">
+          <label>Roll No. / റോൾ നമ്പർ <span class="ar">الرقم</span></label>
+          <input type="text" id="stuRoll" placeholder="റോൾ നമ്പർ">
+        </div>
+        <div class="field">
+          <label>School / സ്കൂൾ <span class="ar">المدرسة</span></label>
+          <input type="text" id="stuSchool" placeholder="സ്കൂളിന്റെ പേര്">
+        </div>
+      </div>
+
+      <!-- SECTION I -->
+      <section class="qsection">
+        <div class="qhead-row">
+          <div class="score-badge">1x4=4</div>
+          <div class="instr-badge">1 മുതൽ 4 വരെ എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം എഴുതണം</div>
+          <div class="qnum-circle">I</div>
+        </div>
+        <div class="sec-title-line">إِقْرَأِ الْفِقْرَةَ الْآتِيَةَ وَأَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ</div>
+
+        <div class="arabic-block">
+          ظَهَرَتْ فِي الشَّاشَةِ أَسْمَاءُ الْأَمْكِنَةِ الَّتِي تَقِفُ فِيهَا السَّيَّارَةُ. ضَغَطَ بَسَّامٌ زُرَّ الْمَوْقِفِ الَّذِي يُرِيدُ النُّزُولَ. بَدَأَتِ السَّيَّارَةُ تَنْطَلِقُ بِمَسَارَاتٍ مُخَصَّصَةٍ لَهَا، فَانْبَعَثَ قَلْبُهُ سُرُورًا. بَدَأَ بَسَّامٌ يُرَاقِبُ الْأُمُورَ، لَاحَظَ وَاحِدًا فِي الْقَيْلُولَةِ وَالْآخَرَ فِي الْقِرَاءَةِ دُونَ أَيِّ قَلَقٍ. كُلٌّ يَشْعُرُ بِقَدْرٍ مِنَ الرَّاحَةِ.
+        </div>
+
+        <div class="qa-line">١. نَوْمٌ مَعْنَاهُ <input type="text" class="inline-blank" style="min-width:180px;"></div>
+        <div class="qa-line">٢. مَكَانٌ جَمْعُهُ <input type="text" class="inline-blank" style="min-width:180px;"></div>
+        <div class="qa-line">٣. تَعَبٌ ضِدُّهُ <input type="text" class="inline-blank" style="min-width:180px;"></div>
+        <div class="qa-line">٤. أَزْرَارٌ مُفْرَدُهُ <input type="text" class="inline-blank" style="min-width:180px;"></div>
+      </section>
+
+      <!-- SECTION II -->
+      <section class="qsection">
+        <div class="qhead-row">
+          <div class="score-badge">3x2=6</div>
+          <div class="instr-badge">5 മുതൽ 7 വരെ മൂന്നെണ്ണത്തിന് ഉത്തരം എഴുതുക</div>
+          <div class="qnum-circle">II</div>
+        </div>
+        <div class="sec-title-line">أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ</div>
+
+        <div class="qa-line">٥. إِقْرَإِ التَّصْرِيحَ التَّالِيَ وَاخْتَرْ سَطْرًا مَا يُنَاسِبُهُ فِي الْمَعْنَى</div>
+        <div class="options-box">السُّرْعَةُ فِي الْقِيَادَةِ تُؤَدِّي صَاحِبَهَا إِلَى الْمَوْتِ</div>
+        <div class="match-cols">
+          <div class="box">تَمَهَّلْ فَدَيْتُكَ فَوْقَ الطَّرِيقِ</div>
+          <div class="box">فَإِنَّ التَّسَهُّرَ يُدْنِي الْأَجَلَ</div>
+          <div class="box">وَلَا تَتَعَجَّلْ وُصُولَ الْمَرَامِ</div>
+          <div class="box">فَقَدْ تَتَأَخَّرُ أَوْ لَا تَصِلْ</div>
+          <div class="box">تَمَهَّلْ وَفَكِّرْ بِحَقِّ الطَّرِيقِ</div>
+          <div class="box">وَنَفِّذْ أَوَامِرَ خَيْرِ الرُّسُلِ</div>
+        </div>
+        <input type="text" class="qa-answer" placeholder="............................................">
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">A</span>
+            <div class="qa-line">٦. صِلْ بِالْمُنَاسِبِ</div>
+            <table class="fillbox">
+              <tr><th>أ</th><th>ب</th></tr>
+              <tr><td>مَعْرُوف رَفِيق مَحْمُود</td><td>Signal</td></tr>
+              <tr><td>الْخَيْلُ</td><td>الْقُدْسُ قَصِيدَتِي</td></tr>
+              <tr><td>تَحْدِيدُ السُّرْعَةِ</td><td>النَّقْلُ</td></tr>
+              <tr><td>إِشَارَةٌ</td><td>مَنَاطِقُ الْمَدْرَسَةِ</td></tr>
+              <tr><td><input type="text"></td><td>دَوَاسَةُ فَرَامِل</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="choice-tag">أَوْ</div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">B</span>
+            <div class="qa-line">إِقْرَإِ الْجُمَلَ وَاخْتَرِ التَّرَاكِيبَ الْمُنَاسِبَةَ</div>
+            <div class="match-cols">
+              <div class="xmatch-row"><input type="checkbox" class="cb"><span>اِقْتَرَبَ مِنْ</span></div>
+              <div class="xmatch-row"><input type="checkbox" class="cb"><span>حَصَلَ عَلَى</span></div>
+            </div>
+            <div class="qa-line" style="margin-top:6px;">شَعَرَ بِ</div>
+            <div class="qa-line">
+              ذَهَبَ مُحَمَّدٌ إِلَى مَحَطَّةِ الْقِطَارِ. <input type="text" class="inline-blank" style="min-width:130px;"> الْكِشْكِ. وَ <input type="text" class="inline-blank" style="min-width:130px;"> التَّذْكِرَةِ.
+            </div>
+          </div>
+        </div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">A</span>
+            <div class="qa-line">٧. كَمِّلِ الْفَرَاغَ كَمَا فِي الْمِثَالِ</div>
+            <table class="fillbox">
+              <tr><th>اُكْتُبْ</th><th>يَكْتُبُ</th><th>كَتَبَ</th></tr>
+              <tr><td data-keep="1">اُكْتُبْ</td><td data-keep="1">يَكْتُبُ</td><td data-keep="1">كَتَبَ</td></tr>
+              <tr><td><input type="text"></td><td><input type="text"></td><td data-keep="1">تَرَكَ</td></tr>
+              <tr><td data-keep="1">سِرْ</td><td><input type="text"></td><td><input type="text"></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="choice-tag">أَوْ</div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">B</span>
+            <div class="qa-line" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span>تَرْجِمْ إِلَى لُغَتِكَ</span>
+              <span style="font-family:'Inter',sans-serif; font-weight:600; font-size:13px;">Translate into your language</span>
+            </div>
+            <div class="options-box">وَآيَةٌ لَهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِي الْفُلْكِ الْمَشْحُونِ * وَخَلَقْنَا لَهُم مِّن مِّثْلِهِ مَا يَرْكَبُونَ</div>
+            <input type="text" class="qa-answer" placeholder="............................................">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION III -->
+      <section class="qsection">
+        <div class="qhead-row">
+          <div class="score-badge">6x3=18</div>
+          <div class="instr-badge">8 മുതൽ 13 വരെ ആറെണ്ണത്തിന് ഉത്തരം എഴുതുക</div>
+          <div class="qnum-circle">III</div>
+        </div>
+        <div class="sec-title-line">أَجِبْ عَنِ الْآتِيَةِ</div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">A</span>
+            <div class="qa-line">٨. أَعِدَّ اللَّائِحَاتِ الْإِرْشَادِيَّةَ بِمَا فِي الدَّائِرَةِ</div>
+            <div class="options-box" style="border-radius:50%; width:220px; height:220px; display:flex; align-items:center; justify-content:center; margin:10px auto; padding:20px;">
+              الْوُقُوفُ، السُّرْعَةُ، اِسْتِخْدَامُ آلَةِ التَّنْبِيهِ، مَمْنُوعٌ، خَفِّفْ
+            </div>
+            <input type="text" class="qa-answer" placeholder="١. ...........................................">
+            <input type="text" class="qa-answer" placeholder="٢. ...........................................">
+            <input type="text" class="qa-answer" placeholder="٣. ...........................................">
+          </div>
+        </div>
+
+        <div class="choice-tag">أَوْ</div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">B</span>
+            <div class="qa-line">اِخْتَرِ الْجُمُوعَ مِنَ الْآيَةِ التَّالِيَةِ وَاكْتُبْ مُفْرَدَاتِهَا</div>
+            <div class="options-box">وَالْأَنْعَامَ خَلَقَهَا لَكُمْ فِيهَا دِفْءٌ وَمَنَافِعُ وَمِنْهَا تَأْكُلُونَ *</div>
+            <input type="text" class="qa-answer" placeholder="............................................">
+          </div>
+        </div>
+
+        <div class="qa-line" style="margin-top:18px;">٩. اُكْتُبْ فِي الْخَانَةِ كَمَا فِي الْمِثَالِ</div>
+        <table class="fillbox">
+          <tr><th>اِسْمُ الْمَفْعُول</th><th>اِسْمُ الْفَاعِل</th><th>الْمُضَارِع</th><th>الْمَاضِي</th></tr>
+          <tr><td data-keep="1">مَفْتُوحٌ</td><td data-keep="1">فَاتِحٌ</td><td data-keep="1">يَفْتَحُ</td><td data-keep="1">فَتَحَ</td></tr>
+          <tr><td><input type="text"></td><td data-keep="1">مُشَارِكٌ</td><td><input type="text"></td><td data-keep="1">شَارَكَ</td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td data-keep="1">يُبْعِدُ</td><td data-keep="1">أَبْعَدَ</td></tr>
+          <tr><td data-keep="1">مُهَذَّبٌ</td><td><input type="text"></td><td><input type="text"></td><td data-keep="1">هَذَّبَ</td></tr>
+        </table>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">A</span>
+            <div class="qa-line">١٠. إِقْرَإِ الْفِقْرَةَ وَأَنْشِئْ مِنْهَا ثَلَاثَةَ أَسْئِلَةٍ</div>
+            <div class="arabic-block">
+              وُلِدَ ابْنُ الْهَيْثَمِ فِي الْبَصْرَةِ فِي عَهْدِ الْخِلَافَةِ الْعَبَّاسِيَّةِ ٩٦٥م، وَهُوَ عَالِمٌ عَرَبِيٌّ، وَرَائِدُ عِلْمِ الْبَصَرِيَّاتِ. تَلَقَّى الْعُلُومَ مِنْ مَوْطِنِهِ، وَسَافَرَ إِلَى الْعَدِيدِ مِنَ الْبِلَادِ. وَعَاشَ فِي مِصْرَ فَتْرَةً طَوِيلَةً. وَخَلَّفَ آثَارًا كَثِيرَةً فِي شَتَّى الْعُلُومِ. تُوُفِّيَ عَامَ ١٠٤٠م.
+            </div>
+            <input type="text" class="qa-answer" placeholder="١. ...........................................">
+            <input type="text" class="qa-answer" placeholder="٢. ...........................................">
+            <input type="text" class="qa-answer" placeholder="٣. ...........................................">
+          </div>
+        </div>
+
+        <div class="choice-tag">أَوْ</div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">B</span>
+            <div class="qa-line">أَعِدَّ الْحِوَارَ مِنْ خَيَالِكَ</div>
+            <div class="qa-line">لَقِيَ بَسَّامٌ صَدِيقَهُ جَابِرًا بَعْدَ رِحْلَتِهِ فِي سَيَّارَةٍ ذَاتِيَّةِ الْقِيَادَةِ. فَجَرَى بَيْنَهُمَا حِوَارٌ</div>
+            <div class="dlg-line"><span class="dlg-name">بَسَّامٌ:</span><input type="text" class="dlg-input"></div>
+            <div class="dlg-line"><span class="dlg-name">جَابِرٌ:</span><input type="text" class="dlg-input"></div>
+          </div>
+        </div>
+
+        <div class="qa-line" style="margin-top:18px;">١١. رَتِّبِ الْكَلِمَاتِ حَتَّى تَصِيرَ جُمْلَةً مُفِيدَةً</div>
+        <div class="qa-line">أ. أَرْبُطُ / قِيَادَةَ / حِزَامَ الْأَمَانِ / عِنْدَ / السَّيَّارَة</div>
+        <input type="text" class="qa-answer" placeholder="............................................">
+        <div class="qa-line">ب. بِقَوَانِينِ / الْمُرُورِ / أَلْتَزِمُ</div>
+        <input type="text" class="qa-answer" placeholder="............................................">
+        <div class="qa-line">ج. الْحَمْرَاءِ / قِفْ / إِشَارَةِ / عِنْدَ</div>
+        <input type="text" class="qa-answer" placeholder="............................................">
+
+        <div class="qa-line" style="margin-top:18px;">١٢. إِقْرَإِ الْفِقْرَةَ الْآتِيَةَ وَأَجِبْ عَنِ الْأَسْئِلَةِ</div>
+        <div class="arabic-block">
+          وَصَلَ مُحَمَّدٌ إِلَى الْمَدِينَةِ صَبَاحًا. عِنْدَهُ حَوَائِجُ كَثِيرَةٌ: زِيَارَةُ الْأَقْرِبَاءِ، وَتَسْوِيَةُ بَعْضِ الْمُسْتَنَدَاتِ مِنَ الْمَكَاتِبِ وَغَيْرُهَا. اِقْتَرَبَ مِنْ مَوْقِفِ سَيَّارَاتِ الْأُجْرَةِ.
+        </div>
+        <div class="options-box" style="text-align:right;">
+          أ. لِمَ ذَهَبَ مُحَمَّدٌ إِلَى الْمَدِينَةِ؟<br>
+          ب. إِلَى أَيْنَ اقْتَرَبَ بَسَّامٌ؟<br>
+          ج. مَتَى وَصَلَ مُحَمَّدٌ إِلَى الْمَدِينَةِ؟
+        </div>
+        <input type="text" class="qa-answer" placeholder="أ. ...........................................">
+        <input type="text" class="qa-answer" placeholder="ب. ...........................................">
+        <input type="text" class="qa-answer" placeholder="ج. ...........................................">
+
+        <div class="qa-line" style="margin-top:18px;">١٣. إِقْرَأْ الْفِقْرَةَ وَضَعْ "فَاطِمَة" مَكَانَ "مُحَمَّد" وَاكْتُبْهَا مَعَ التَّبْدِيلَاتِ اللَّازِمَةِ</div>
+        <div class="arabic-block">
+          ذَهَبَ مُحَمَّدٌ إِلَى الْمَدْرَسَةِ مَاشِيًا. وَفِي الطَّرِيقِ لَقِيَ صَدِيقَهُ جَاسِمًا. ذَهَبَا مَعًا إِلَى الْمَدْرَسَةِ وَدَخَلَا إِلَى الصَّفِّ.
+        </div>
+        <div class="fold-box">
+          <div class="qa-line" style="margin-bottom:6px;">فَاطِمَةُ <input type="text" class="inline-blank" style="min-width:200px;"></div>
+          <input type="text" class="qa-answer" placeholder="............................................">
+        </div>
+      </section>
+
+      <!-- SECTION IV -->
+      <section class="qsection">
+        <div class="qhead-row">
+          <div class="score-badge">3x4=12</div>
+          <div class="instr-badge">14 മുതൽ 16 വരെ മൂന്നെണ്ണത്തിന് ഉത്തരം എഴുതുക</div>
+          <div class="qnum-circle">IV</div>
+        </div>
+        <div class="sec-title-line">أَجِبْ عَنِ الْآتِيَةِ</div>
+
+        <div class="qa-line">١٤. أَعِدَّ مُذَكِّرَةً عَنْ آدَابِ الْقِيَادَةِ بِمُسَاعَدَةِ النِّقَاطِ التَّالِيَةِ</div>
+        <div class="match-cols">
+          <div class="box">الْقِيَادَةُ مُهِمَّةٌ</div>
+          <div class="box">الْهَاتِفُ الْمَحْمُولُ</div>
+          <div class="box">السَّائِقُ الْمِثَالِيُّ</div>
+          <div class="box">إِشَارَاتُ الْمُرُورِ</div>
+          <div class="box">السُّرْعَةُ</div>
+          <div class="box">حِزَامُ الْأَمَانِ</div>
+        </div>
+        <input type="text" class="qa-answer" placeholder="............................................">
+        <input type="text" class="qa-answer" placeholder="............................................">
+        <input type="text" class="qa-answer" placeholder="............................................">
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">A</span>
+            <div class="qa-line">١٥. إِقْرَأُ تَرْجَمَةَ الْحَيَاةِ لِلشَّاعِرِ مَعْرُوف رَفِيق مَحْمُود وَعَبِّئْ بَيَانَاتِهِ الشَّخْصِيَّةَ</div>
+            <div class="arabic-block">
+              مَعْرُوفٌ رَفِيقٌ شَاعِرٌ وَتَرْبَوِيٌّ، وُلِدَ فِي قَرْيَةِ عَنَبْتَا (Anabta) بِفِلَسْطِينَ فِي ٢٠ نُوفِمْبِر ١٩٣٥م. كَانَ وَالِدُهُ الشَّيْخُ مَحْمُود رَفِيق شَاعِرًا وَخَطِيبًا وَمُدَرِّسًا. دَرَسَ الشَّاعِرُ فِي مَدْرَسَةِ طُولْكَرَم، وَحَصَلَ عَلَى الْإِجَازَةِ فِي الْحُقُوقِ مِنَ الْجَامِعَةِ الْعَرَبِيَّةِ بِبَيْرُوت. عَمِلَ مُدَرِّسًا فِي فِلَسْطِينَ وَالْأُرْدُنِّ وَالسُّعُودِيَّةِ. حَصَلَ الشَّاعِرُ عَلَى عِدَّةِ جَوَائِزَ فِي الْأَدَبِ وَالثَّقَافَةِ. وَمِنْ مُؤَلَّفَاتِهِ: الْقُدْسُ قَصِيدَتِي، صَرْخَةُ مُسْلِم، خَوَاطِرُ وَأَفْكَار. تُوُفِّيَ الشَّاعِرُ فِي ٩ مَايُو ٢٠٠٥م فِي الدَّوْحَةِ، عَاصِمَةِ قَطَر.
+            </div>
+            <div class="personal-cloud">
+              <div class="head">الْبَيَانَاتُ الشَّخْصِيَّةُ</div>
+              <div class="personal-row"><input type="text"><span class="plabel">الِاسْمُ الْكَامِلُ :</span></div>
+              <div class="personal-row"><input type="text"><span class="plabel">مَكَانُ الْمِيلَادِ :</span></div>
+              <div class="personal-row"><div class="given">١٩٣٥م</div><input type="text" style="flex:1;"></div>
+              <div class="personal-row"><input type="text"><span class="plabel">اِسْمُ الْوَالِدِ :</span></div>
+              <div class="personal-row"><input type="text"><span class="plabel">الدِّرَاسَةُ :</span></div>
+              <div class="personal-row"><input type="text"><span class="plabel">جَائِزَةٌ :</span></div>
+              <div class="personal-row"><input type="text"><span class="plabel">الْمُؤَلَّفَاتُ :</span></div>
+              <div class="personal-row"><input type="text"><span class="plabel">عَامُ الْوَفَاةِ :</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="choice-tag">أَوْ</div>
+
+        <div class="subq-row">
+          <div class="crescent"></div>
+          <div class="subq-body">
+            <span class="subq-label">B</span>
+            <div class="qa-line">لَاحِظِ الِاسْتِمَارَةَ وَأَعِدَّ تَرْجَمَةَ الْحَيَاةِ لِمُحَمَّد بْنِ إِدْرِيس الشَّافِعِيّ</div>
+
+            <div class="personal-cloud">
+              <div class="head">الْبَيَانَاتُ الشَّخْصِيَّةُ</div>
+              <div class="personal-row"><div class="given">أَبُو عَبْدِ الله مُحَمَّدُ بْنُ إِدْرِيس الشَّافِعِيُّ</div><span class="plabel">الِاسْمُ الْكَامِلُ :</span></div>
+              <div class="personal-row"><div class="given">غَزَّة</div><span class="plabel">مَكَانُ الْمِيلَادِ :</span></div>
+              <div class="personal-row"><div class="given">٧٦٧م</div><span class="plabel">تَارِيخُ الْمِيلَادِ :</span></div>
+              <div class="personal-row"><div class="given">التَّاسِعُ مِنْ عُمْرِهِ</div><span class="plabel">حِفْظُ الْقُرْآنِ :</span></div>
+              <div class="personal-row"><div class="given">دِيوَانُ الْإِمَام الشَّافِعِيّ، كِتَابُ الْأُمّ</div><span class="plabel">مُؤَلَّفَاتٌ :</span></div>
+              <div class="personal-row"><div class="given">٨٢٠م</div><span class="plabel">عَامُ الْوَفَاةِ :</span></div>
+              <div class="personal-row"><div class="given">الْقَاهِرَةُ فِي مِصْر</div><span class="plabel">مَكَانُ الْوَفَاةِ :</span></div>
+            </div>
+
+            <input type="text" class="qa-answer" placeholder="............................................">
+            <input type="text" class="qa-answer" placeholder="............................................">
+            <input type="text" class="qa-answer" placeholder="............................................">
+          </div>
+        </div>
+
+        <div class="qa-line" style="margin-top:18px;">١٦. إِقْرَإِ التَّقْرِيرَ وَأَعِدَّ بَرْنَامَجًا لَهُ</div>
+        <div class="arabic-block">
+          جَرَتْ فِي الْمَدِينَةِ مُنَاظَرَةٌ حَوْلَ خِدْمَاتِ الْمَرْكَبَاتِ عَبْرَ الْعُصُورِ تَحْتَ إِشْرَافِ قِسْمِ الْمُرُورِ. اِفْتَتَحَ الْمُنَاظَرَةَ عُضْوُ الْمَجْلِسِ التَّشْرِيعِيّ تَحْتَ رِئَاسَةِ رَئِيسِ الْبَلَدِيَّةِ، وَأَلْقَى كَلِمَةَ التَّهَانِي مُدِيرُ الْمُقَاطَعَةِ وَعُضْوُ الْبَلَدِيَّةِ، وَقَدَّمَ سَيِّدْ مُحَمَّد وَرَقَةً عَنْ أَهَمِّيَّةِ سَيَّارَةِ الْكَهْرَبَائِيَّة، وَرَاجَحْن وَرَقَةً عَنْ سَيَّارَةِ الْبَنْزِين، وَتُومَاس وَرَقَةً عَنْ سَيَّارَةِ الْهَجِينَة فِي الْمُنَاظَرَةِ، وَرَحَّبَ وَشَكَرَ نَافِعٌ لِلْجَمِيعِ.
+        </div>
+
+        <div class="fold-box">
+          <div class="qa-line" style="text-align:center; font-weight:700; text-decoration:underline; margin-bottom:10px;">الْبَرْنَامَجُ</div>
+          <div class="personal-row"><input type="text"><span class="plabel">كَلِمَةُ التَّرْحِيبِ :</span></div>
+          <div class="personal-row"><input type="text"><span class="plabel">الرَّئِيسُ :</span></div>
+          <div class="personal-row"><input type="text"><span class="plabel">الِافْتِتَاحُ :</span></div>
+          <div style="direction:rtl; font-family:'Amiri', serif; font-weight:700; font-size:15px; margin:8px 0 4px;">كَلِمَاتُ التَّهَانِي :-</div>
+          <div class="personal-row"><input type="text"><span class="plabel">١ :</span></div>
+          <div class="personal-row"><input type="text"><span class="plabel">٢ :</span></div>
+          <div style="direction:rtl; font-family:'Amiri', serif; font-weight:700; font-size:15px; margin:8px 0 4px;">تَقْدِيمُ الْوَرَقَةِ :</div>
+          <div class="personal-row"><input type="text"><span class="plabel">١ :</span></div>
+          <div class="personal-row"><input type="text"><span class="plabel">٢ :</span></div>
+          <div class="personal-row"><input type="text"><span class="plabel">كَلِمَةُ الشُّكْرِ :</span></div>
+        </div>
+      </section>
+
+
+      <footer class="page-end">— END OF QUESTION PAPER —</footer>
+    </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function clearAll(){
+  if(!confirm("എല്ലാ ഉത്തരങ്ങളും മായ്ക്കണോ? / Clear all your answers?")) return;
+  const sheet = document.getElementById('sheet');
+  sheet.querySelectorAll('input[type="text"]').forEach(el=>{
+    if(el.dataset.keep) return;
+    el.value = "";
+  });
+  sheet.querySelectorAll('input[type="checkbox"]').forEach(el=>{ el.checked = false; });
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  try{
+    const saved = localStorage.getItem('teacherWaNumber');
+    if(saved) document.getElementById('teacherWa').value = saved;
+  }catch(e){ /* ignore */ }
+});
+
+function swapInputsForCapture(root){
+  const inputs = Array.from(root.querySelectorAll('input[type="text"]'));
+  const replaced = inputs.map(inp=>{
+    const cs = window.getComputedStyle(inp);
+    const span = document.createElement('span');
+    const val = (inp.value || '').trim();
+    const placeholderVal = inp.placeholder || '';
+    span.textContent = val !== '' ? val : (placeholderVal ? '' : '\u00A0');
+    span.style.display = 'inline-block';
+    span.style.minWidth = inp.offsetWidth + 'px';
+    span.style.maxWidth = inp.offsetWidth + 'px';
+    span.style.fontFamily = cs.fontFamily;
+    span.style.fontSize = cs.fontSize;
+    span.style.fontWeight = cs.fontWeight;
+    span.style.textAlign = cs.textAlign;
+    span.style.direction = cs.direction;
+    span.style.padding = cs.padding;
+    span.style.boxSizing = 'border-box';
+    span.style.color = '#111213';
+    span.style.borderBottom = val !== '' ? '1.6px solid #111213' : '1.6px dotted #8B8474';
+    span.style.verticalAlign = 'bottom';
+    inp.style.visibility = 'hidden';
+    inp.style.position = 'absolute';
+    inp.parentNode.insertBefore(span, inp);
+    return { inp, span };
+  });
+  return replaced;
+}
+
+function restoreInputsAfterCapture(replaced){
+  replaced.forEach(({inp, span})=>{
+    span.remove();
+    inp.style.visibility = '';
+    inp.style.position = '';
+  });
+}
+
+async function buildAnswerPdf(){
+  const sheet = document.getElementById('sheet');
+  const replaced = swapInputsForCapture(sheet);
+  let pdf;
+  try{
+    const canvas = await html2canvas(sheet, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      windowWidth: sheet.scrollWidth,
+      windowHeight: sheet.scrollHeight
+    });
+    const imgData = canvas.toDataURL('image/jpeg', 0.92);
+    const { jsPDF } = window.jspdf;
+    pdf = new jsPDF('p', 'mm', 'a4');
+    const pageWidth = 210;
+    const pageHeight = 297;
+    const imgWidth = pageWidth;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+    let heightLeft = imgHeight;
+    let position = 0;
+
+    pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+
+    while (heightLeft > 0) {
+      position = heightLeft - imgHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+    }
+  } finally {
+    restoreInputsAfterCapture(replaced);
+  }
+  return pdf;
+}
+
+async function shareToTeacher(){
+  const teacherWaEl = document.getElementById('teacherWa');
+  const teacherNumberRaw = teacherWaEl.value.trim();
+  if(!teacherNumberRaw){
+    alert('ദയവായി അധ്യാപകന്റെ WhatsApp നമ്പർ രാജ്യകോഡ് സഹിതം നൽകുക (ഉദാ: 919876543210)');
+    teacherWaEl.focus();
+    return;
+  }
+  const teacherNumber = teacherNumberRaw.replace(/[^0-9]/g, '');
+  if(teacherNumber.length < 10){
+    alert('WhatsApp നമ്പർ ശരിയല്ല. രാജ്യകോഡ് സഹിതം വീണ്ടും നൽകുക (ഉദാ: 919876543210)');
+    teacherWaEl.focus();
+    return;
+  }
+
+  const name = (document.getElementById('stuName').value || 'Student').trim() || 'Student';
+  const classDiv = (document.getElementById('stuClassDiv').value || 'X').trim() || 'X';
+  const roll = (document.getElementById('stuRoll').value || '').trim();
+
+  const btn = document.getElementById('shareBtn');
+  const originalLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'PDF തയ്യാറാക്കുന്നു...';
+
+  try{
+    const pdf = await buildAnswerPdf();
+    const safeName = name.replace(/\s+/g, '_').replace(/[^\w\-]/g, '') || 'Student';
+    const filename = `${safeName}_ClassX_Arabic_Answers.pdf`;
+    pdf.save(filename);
+
+    try{ localStorage.setItem('teacherWaNumber', teacherNumberRaw); }catch(e){ /* ignore */ }
+
+    let msg = `അസ്സലാമു അലൈക്കും, ${name}`;
+    if(roll) msg += ` (${classDiv}, Roll ${roll})`;
+    else msg += ` (${classDiv})`;
+    msg += ` സമർപ്പിച്ച Arabic SA1 Question Paper ഉത്തരങ്ങളാണ് ഇത്. PDF ഇപ്പോൾ ഡൗൺലോഡ് ആയിട്ടുണ്ട് (${filename}) - ദയവായി അത് ഇവിടെ 📎 ബട്ടൺ വഴി അറ്റാച്ച് ചെയ്ത് അയക്കുക.`;
+
+    const waUrl = `https://wa.me/${teacherNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+  }catch(err){
+    console.error(err);
+    alert('PDF ഉണ്ടാക്കുന്നതിൽ ഒരു പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = originalLabel;
+  }
+}
+</script>
+
+</body>
+</html>
